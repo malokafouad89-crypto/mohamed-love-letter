@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مُودي حبيبي ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(145deg, #fff0f3, #f8dce5, #fceef2);
+  color: #633b4a;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.small {
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: #a66b80;
+  margin-bottom: 25px;
+}
+
+.heart {
+  font-size: 55px;
+  animation: heartbeat 1.3s infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+h1 {
+  font-size: 38px;
+  margin: 8px 0;
+  color: #9b526b;
+}
+
+.subtitle {
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.hint {
+  margin-top: 22px;
+  color: #a66b80;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  background: #a95d77;
+  color: white;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 25px;
+  box-shadow: 0 7px 18px #b8798d55;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #88445e;
+}
+
+#letterScreen, #memoriesScreen {
+  display: none;
+}
+
+.envelope-box {
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.envelope {
+  width: 230px;
+  height: 155px;
+  position: relative;
+  margin: auto;
+  perspective: 800px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e9a9bb;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #d986a1;
+  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+  z-index: 4;
+  border-radius: 8px;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #c96e8b;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 5;
+}
+
+.envelope-paper {
+  position: absolute;
+  background: #fffaf9;
+  width: 85%;
+  height: 115px;
+  left: 7.5%;
+  top: 20px;
+  border-radius: 8px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  transition: transform 1s ease;
+}
+
+.envelope-heart {
+  position: absolute;
+  z-index: 6;
+  top: 65px;
+  left: 0;
+  right: 0;
+  font-size: 25px;
+  pointer-events: none;
+}
+
+.envelope-hint {
+  color: #a66b80;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.envelope-box.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-box.opened .envelope-paper {
+  transform: translateY(-85px);
+}
+
+.envelope-box.opened .envelope-heart {
+  opacity: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.letter {
+ display: none ;
+  max-width: 700px;
+  width: 100%;
+  background: #fffaf9;
+  border: 1px solid #f0d5dd;
+  border-radius: 22px;
+  padding: 30px 24px;
+  line-height: 2.2;
+  font-size: 17px;
+  box-shadow: 0 12px 35px #9b526b20;
+  animation: appear 1s ease;
+  text-align: right;
+  white-space: pre-line;
+ 
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter h2 {
+  text-align: center;
+  color: #a95d77;
+  margin-top: 0;
+}
+
+.signature {
+  text-align: center;
+  color: #a95d77;
+  font-size: 23px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.memories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 700px;
+  width: 100%;
+  margin-top: 25px;
+}
+
+.memories img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 5px solid white;
+  box-shadow: 0 5px 15px #9b526b20;
+}
+
+@media (max-width: 500px) {
+  h1 { font-size: 32px; }
+  .letter {
+    font-size: 15px;
+    padding: 22px 18px;
+  }
+}
+.memories {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  max-width: 650px;
+  margin: 35px auto;
+}
+
+.memory-card {
+  background: #fffafc;
+  border: 1px solid #f3d5e0;
+  border-radius: 20px;
+  padding: 15px;
+  width: 90%;
+  box-shadow: 0 8px 25px rgba(180, 110, 140, 0.13);
+  text-align: center;
+  animation: appear 1s ease;
+}
+
+.memory-card img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+
+.memory-card p {
+  color: #96627b;
+  font-size: 17px;
+  line-height: 1.9;
+  margin: 16px 5px 8px;
+}
+.memory-card {
+  display: none;
+}
+
+.memory-card.active {
+  display: block;
+}
+
+.memories button {
+  margin-top: 20px;
+}
+.final-heart {
+  font-size: 55px;
+  text-align: center;
+  animation: heartbeat 1s infinite;
+  margin: 20px 0;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="song.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- شاشة البداية -->
+<section class="screen" id="homeScreen">
+  <div class="small">✧ A LITTLE SURPRISE FOR YOU ✧</div>
+
+  <div class="heart">❤️</div>
+
+  <h1>مُودي حبيبي</h1>
+
+  <div class="subtitle">سنة جديدة وأنتَ أجمل حكاياتي</div>
+
+  <div class="hint">فيه كلام كتير نفسي أقولهولك...</div>
+
+  <button onclick="openLetter()">
+    افتح رسالتك يا مُودي ❤️
+  </button>
+</section>
+
+<!-- شاشة الرسالة -->
+<section class="screen" id="letterScreen">
+
+<div class="envelope-box" onclick="openEnvelope()">
+  <div class="envelope">
+    <div class="envelope-back"></div>
+    <div class="envelope-paper">💌</div>
+    <div class="envelope-front"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-heart">❤️</div>
+  </div>
+  <p class="envelope-hint">اضغطي على الظرف عشان تفتح رسالتك ❤️</p>
+</div>
+
+  <div class="letter">
+
+    <h2>إلى مُودي ❤️</h2>
+
+مش عارفة أبدأ كلامي معاك منين، ولا إزاي أقدر أرتب كل اللي جوايا في شوية كلام، بس يمكن أحلى حاجة في الموضوع إن الكلام ده كله ليك أنت ❤️
+
+عارف؟ ساعات بيحصل في حياتنا حاجات بسيطة جدًا، بنفتكر وقتها إنها مجرد صدفة عادية، ومبناخدش بالنا إنها ممكن تكون بداية لحاجة جميلة أوي. وده بالظبط اللي حصل يوم 15/10/2026، اليوم اللي كان أول كلام بينا فيه، مكنتش أعرف وقتها إن الشخص اللي بتكلمه لأول مرة ده هيبقى ليه مكان مختلف عندي، وإن الأيام هتخليني أستنى كلامه وأفرح بوجوده وأهتم بتفاصيله بالشكل ده.
+
+يمكن وقتها مكنش في أي حاجة واضحة، مجرد كلام واتعرفنا على بعض واحدة واحدة، بس مع الوقت بقيت بحس إن في حاجة مختلفة، وإن وجودك بدأ ياخد مكان حلو في يومي من غير ما أحس.
+
+لحد ما جه يوم 7/12/2026، اليوم اللي بقى فيه لحكايتنا اسم وبداية جديدة، واليوم اللي بقيت فيه مبسوطة إن الشخص اللي عجبني وارتحتله بقى الشخص اللي أقدر أقول عليه حبيبي ❤️
+
+طب تعالى أقولك حاجة...
+
+أنا مش بحبك عشان إنك شخص مثالي، ولا عشان إن كل حاجة فيك حلوة طول الوقت، أنا بحبك بكل تفاصيلك، بطريقتك، بكلامك، بهزارك، وبالحاجات الصغيرة اللي يمكن أنت نفسك متاخدش بالك إنها بتفرق معايا.
+
+بحب إحساسي وأنا بتكلم معاك، وبحب إني أقدر أشاركك تفاصيل يومي حتى لو كانت تفاصيل عادية وملهاش أي أهمية عند حد غيرنا. بحب إن يبقى عندي شخص أول ما يحصل معايا حاجة أفكر إني أحكيلهاله، وشخص وجوده لوحده ممكن يخلّي يومي أحلى.
+
+ومهما كان يومك صعب أو الدنيا مش ماشية زي ما أنت عايز، أتمنى دايمًا تحس إن في حد بيحبك وبيفرح لفرحتك وبيتمنى يشوفك أحسن واحد في الدنيا. نفسي أشوفك ناجح ومبسوط ومحقق كل حاجة نفسك فيها، وأكون من الناس اللي بتشجعك وتفرحلك من قلبها.
+
+وعايزاك تعرف إن وجودك في حياتي مش مجرد إننا بنتكلم أو إننا بقينا مرتبطين، أنا نفسي نبني حاجة حلوة سوا، حاجة يكون فيها تفاهم واحتواء واهتمام، نعرف نعدّي أي خلاف من غير ما نخسر بعض، ونفضل نختار بعض حتى في الأيام اللي مش بتكون سهلة.
+
+أكيد مش كل الأيام هتكون شبه بعضها، ومش كل مرة هنتفق على كل حاجة، بس أتمنى عمرنا ما ننسى إننا في نفس الفريق، وإن أي مشكلة بينا المفروض تقربنا من بعض مش تبعدنا.
+
+نفسي يبقى لينا ذكريات كتير، وأيام نحكي عنها بعدين ونضحك، وصور كل ما نشوفها نفتكر إحساس اللحظة، ومواقف صغيرة تبقى كبيرة أوي لمجرد إنها حصلت وإحنا مع بعض.
+
+وعايزة أقولك إن مهما كانت الفترة اللي فاتت قصيرة، أنا مبسوطة إنك بقيت جزء منها، ومتحمسة لكل اللي لسه مستنينا. لسه قدامنا حاجات كتير نعيشها ونتعرف فيها على بعض أكتر ونكتشف تفاصيل جديدة في بعض.
+
+شكرًا إنك جيت في حياتي، وشكرًا على كل مرة رسمت فيها ابتسامة على وشي، وعلى كل لحظة حسستني فيها إني مهمة عندك.
+
+ويا رب السنة الجديدة تكون بداية لحاجات كتير حلوة لينا، نفضل فيها قريبين من بعض، ونشوف بعض بنحقق أحلامنا، ونكون سبب في راحة وسعادة بعض.
+
+وفي الآخر عايزاك تفتكر حاجة واحدة بس...
+
+أنا مبسوطة إن من بين كل الناس اتعرفت عليك أنت، وإن من بين كل الأيام كان يوم 15 أكتوبر بداية حكايتنا، وإن يوم 7 ديسمبر بقى تاريخ مميز عندي عشان فيه ابتدينا إحنا الاتنين.
+
+ويا رب ميكونش دول مجرد تاريخين بنفتكرهم، يا رب يكونوا أول سطرين في حكاية طويلة أوي، حكاية نكون فيها لبعض ونفضل نختار بعض كل يوم.
+
+كل سنة وأنتَ حبيبي، وكل سنة وإحنا مع بعض، ويا رب أفضل أشوفك أجمل نصيب وأحلى اختيار ❤️
+
+    <div class="signature">بحبك يا محمد ❤️</div>
+
+  </div>
+<button onclick="showMemories()">
+❤️ شوف صورنا يا مُودي
+</button>
+</section>
+
+<!-- صفحة الذكريات -->
+<section class="screen" id="memoriesScreen">
+
+  <div class="small">OUR LITTLE MEMORIES</div>
+
+  <h1>حكاياتنا ❤️</h1>
+
+  <p>كل صورة وراها حكاية حلوة</p>
+
+  
+<div class="memories">
+
+  <div class="memory-card active">
+    <img src="images/photo1.jpg.jpeg" alt="إيدينا والبريسليت">
+    <p>حتى لو كل واحد فينا في مكان، حبيت يبقى في حاجة شبه بعضنا، تفكرنا دايمًا إننا لبعض ❤️</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="images/photo2.jpg.jpeg" alt="عيوننا">
+    <p>بيقولوا إن العين مراية الروح، وأنا كل ما أبص في عيونك بحس إني لقيت حتة من راحتي.</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="images/photo3.jpg.jpeg" alt="عيوننا">
+    <p>من بين كل العيون، عيني اختارت عيونك أنتَ ❤️</p>
+  </div>
+
+  <div class="memory-card">
+    <img src="images/photo4.jpg.jpeg" alt="عيوننا">
+    <p>ولو ليا أمنية أحتفظ بيها للأبد، فهي إني أفضل أشوف عيونك مبسوطة، وأكون سبب في ضحكتك.</p>
+  </div>
+
+  <button onclick="nextMemory()">الصورة اللي بعدها ❤️</button>
+<div class="memory-card">
+    <div class="final-heart">❤️</div>
+  <img src="images/photo5.jpg.jpeg" alt="آخر ذكرى">
+  <p>
+    ولسه أجمل ذكرياتنا جاية…
+    نفسي أفضل أعيش معاك تفاصيل كتير،
+    وتفضل أنتَ أجمل اختيار في كل مرة ❤️
+  </p>
+</div>
+</div>
+
+  <p class="hint">وإن شاء الله لسه في ذكريات كتير جاية ❤️</p>
+
+</section>
+
+<script>
+function openLetter() {
+  const music = document.getElementById("music");
+
+  music.pause();
+  music.currentTime = 0;
+
+  music.play().then(() => {
+    music.currentTime = 45;
+  }).catch(error => {
+    console.log(error);
+  });
+
+  document.getElementById("homeScreen").style.display = "none";
+  document.getElementById("letterScreen").style.display = "flex";
+
+  window.scrollTo(0, 0);
+}
+function openEnvelope() {
+  const envelope = document.querySelector(".envelope-box");
+
+  if (envelope.classList.contains("opened")) return;
+
+  envelope.classList.add("opened");
+
+  setTimeout(() => {
+    document.querySelector(".envelope-box").style.display = "none";
+    document.querySelector(".letter").style.display = "block";
+    document.querySelector("#letterScreen button").style.display = "block";
+  }, 1100);
+}
+function showMemories() {
+  document.getElementById("letterScreen").style.display = "none";
+  document.getElementById("memoriesScreen").style.display = "flex";
+
+  window.scrollTo(0, 0);
+}
+let currentMemory = 0;
+
+function nextMemory() {
+  const memories = document.querySelectorAll(".memory-card");
+  const button = document.querySelector(".memories button");
+
+  memories[currentMemory].classList.remove("active");
+
+  currentMemory++;
+
+  if (currentMemory >= memories.length) {
+    currentMemory = memories.length - 1;
+    memories[currentMemory].classList.add("active");
+    button.style.display = "none";
+    return;
+  }
+
+  memories[currentMemory].classList.add("active");
+
+  if (currentMemory === memories.length - 1) {
+    button.innerText = "نهاية حكايتنا ❤️";
+  }
+}
+</script>
+
+</body>
+</html>
